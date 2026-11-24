@@ -19,18 +19,29 @@
 <body>
   <main>
     <h1>Escape de las tres salas</h1>
-    <h2>Sala 1: la llave</h2>
-    <p>La puerta está cerrada. Lee la pista y escribe el color de la llave.</p>
-    <p id="pista"></p>
-    <!-- El formulario permite enviar la respuesta pulsando Intro. -->
-    <form id="formulario">
-      <label for="respuesta">Color de la llave:</label>
-      <input id="respuesta" type="text" autocomplete="off">
-      <button id="comprobar" type="submit">Abrir puerta</button>
-    </form>
-    <!-- aria-live permite anunciar el resultado a lectores de pantalla. -->
-    <p id="mensaje" role="status" aria-live="polite"></p>
-    <p>Versión inicial: la segunda y la tercera sala están en desarrollo.</p>
+    <!-- Cada sección es una pantalla. hidden oculta la que no se está usando. -->
+    <section id="sala1">
+      <h2>Sala 1: la llave</h2>
+      <p>La puerta está cerrada. Lee la pista y escribe el color de la llave.</p>
+      <p id="pista"></p>
+      <!-- El formulario permite enviar la respuesta pulsando Intro. -->
+      <form id="formulario">
+        <label for="respuesta">Color de la llave:</label>
+        <input id="respuesta" type="text" autocomplete="off">
+        <button id="comprobar" type="submit">Abrir puerta</button>
+      </form>
+      <!-- aria-live permite anunciar el resultado a lectores de pantalla. -->
+      <p id="mensaje" role="status" aria-live="polite"></p>
+      <button id="continuar" type="button" disabled>Ir a la sala 2</button>
+    </section>
+
+    <section id="sala2" hidden>
+      <h2 id="tituloSala2" tabindex="-1">Sala 2: las pistas</h2>
+      <p>Has llegado a la segunda sala. Su puerta sigue cerrada.</p>
+      <p>El siguiente reto consistirá en ordenar tres números para formar un código.</p>
+      <p>Reto en desarrollo: las pistas se añadirán en el próximo avance.</p>
+    </section>
+    <p>Versión en desarrollo: todavía faltan el reto de la sala 2 y la sala 3.</p>
     <button id="reiniciar" type="button">Reiniciar</button>
   </main>
 
@@ -61,6 +72,9 @@
     const respuesta = document.getElementById("respuesta");
     const mensaje = document.getElementById("mensaje");
     const comprobar = document.getElementById("comprobar");
+    const continuar = document.getElementById("continuar");
+    // Esta variable recuerda si se ha resuelto la primera sala.
+    let sala1Superada = false;
     document.getElementById("pista").textContent = llave.obtenerPista();
 
     formulario.addEventListener("submit", function (evento) {
@@ -83,10 +97,24 @@
         mensaje.textContent = "¡Puerta abierta! Primera sala superada.";
         comprobar.disabled = true;
         respuesta.disabled = true;
+        sala1Superada = true;
+        continuar.disabled = false; // El paso siguiente se habilita solo al acertar.
+        continuar.focus();
       } catch (error) {
         // Mostramos el problema sin detener el juego: puedes volver a intentarlo.
         mensaje.textContent = error.message;
       }
+    });
+
+    // CAMBIAR DE SALA: ocultamos la primera pantalla y mostramos la segunda.
+    continuar.addEventListener("click", function () {
+      if (!sala1Superada) {
+        return; // No avanzamos si todavía no se ha abierto la primera puerta.
+      }
+      document.getElementById("sala1").hidden = true;
+      document.getElementById("sala2").hidden = false;
+      // Llevamos el foco al título para facilitar la navegación con el teclado.
+      document.getElementById("tituloSala2").focus();
     });
 
     document.getElementById("reiniciar").addEventListener("click", function () {
