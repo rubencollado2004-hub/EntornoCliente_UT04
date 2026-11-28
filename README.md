@@ -27,21 +27,33 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 1. Definir idea, requisitos y plan (hecho).
 2. Crear la primera sala jugable con objetos, copia y excepciones.
 3. Añadir segunda pantalla y navegación secuencial.
-4. Incorporar pistas con Map y Set.
-5. Resolver el código con métodos de Array, spread y desestructuración.
-6. Crear la clase base Puerta en un módulo.
-7. Crear PuertaConClave con herencia y miembros privados y estáticos.
-8. Integrar la tercera sala.
-9. Añadir pantalla de victoria y reinicio completo.
-10. Controlar el acceso a las salas todavía bloqueadas.
-11. Revisar entradas inválidas y mensajes; corregir los problemas detectados.
-12. Completar la guía de preguntas y modificaciones para defender el código.
-13. Revisar el juego completo y cerrar la documentación de requisitos y pruebas.
+4. Separar HTML, CSS y JavaScript por salas (hecho).
+5. Incorporar pistas con Map y Set.
+6. Resolver el código con métodos de Array, spread y desestructuración.
+7. Crear la clase base Puerta en un módulo.
+8. Crear PuertaConClave con herencia y miembros privados y estáticos.
+9. Integrar la tercera sala.
+10. Añadir pantalla de victoria y reinicio completo.
+11. Controlar el acceso a las salas todavía bloqueadas.
+12. Revisar entradas inválidas y mensajes; corregir los problemas detectados.
+13. Completar la guía de defensa y la revisión final de requisitos y pruebas.
 
 El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio real. Se requiere al menos uno por semana desde la publicación del enunciado; la fecha de publicación es el 17/11/2026 y la del examen está pendiente de confirmar. No se modifican las fechas reales de los commits.
 
+## Estructura de archivos
+| Archivo | Función |
+| --- | --- |
+| `index.html` | Pantallas y controles del juego |
+| `css/style.css` | Estilos |
+| `js/main.js` | Inicio, navegación y reinicio |
+| `js/salas/sala1.js` | Objeto llave, clonación y comprobación del color |
+| `js/salas/sala2.js` | Pantalla de la segunda sala; reto pendiente |
+| `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
+
+Los archivos están en la raíz de este repositorio, que es la carpeta del proyecto. Se mantiene la rama `main`.
+
 ## Cómo abrirlo
-Con VS Code: abrir esta carpeta y ejecutar index.html con Live Server. El servidor será obligatorio cuando se incorporen los módulos JavaScript. Alternativa si Python está instalado: ejecutar `python -m http.server 8000` en esta carpeta y abrir http://localhost:8000.
+Con VS Code: abrir esta carpeta y ejecutar index.html con Live Server. El servidor es obligatorio porque ya usamos módulos JavaScript (import/export). No abrir index.html mediante doble clic. Alternativa si Python está instalado: ejecutar `python -m http.server 8000` en esta carpeta y abrir http://localhost:8000.
 
 ## Preparación del examen
 El profesor pedirá modificar o explicar el código. Entender cada etapa, practicar un cambio pequeño y comprobar el resultado antes de continuar. El historial por sí solo no garantiza una nota.
