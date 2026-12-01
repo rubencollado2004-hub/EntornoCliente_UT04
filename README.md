@@ -28,7 +28,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 2. Crear la primera sala jugable con objetos, copia y excepciones.
 3. Añadir segunda pantalla y navegación secuencial.
 4. Separar HTML, CSS y JavaScript por salas (hecho).
-5. Incorporar pistas con Map y Set.
+5. Incorporar pistas con Map y Set (hecho).
 6. Resolver el código con métodos de Array, spread y desestructuración.
 7. Crear la clase base Puerta en un módulo.
 8. Crear PuertaConClave con herencia y miembros privados y estáticos.
@@ -47,7 +47,7 @@ El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio 
 | `css/style.css` | Estilos |
 | `js/main.js` | Inicio, navegación y reinicio |
 | `js/salas/sala1.js` | Objeto llave, clonación y comprobación del color |
-| `js/salas/sala2.js` | Pantalla de la segunda sala; reto pendiente |
+| `js/salas/sala2.js` | Pantalla y pistas con Map y Set; comprobación del código pendiente |
 | `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
 
 Los archivos están en la raíz de este repositorio, que es la carpeta del proyecto. Se mantiene la rama `main`.
@@ -57,3 +57,9 @@ Con VS Code: abrir esta carpeta y ejecutar index.html con Live Server. El servid
 
 ## Preparación del examen
 El profesor pedirá modificar o explicar el código. Entender cada etapa, practicar un cambio pequeño y comprobar el resultado antes de continuar. El historial por sí solo no garantiza una nota.
+
+## Avance del 1 de diciembre de 2026
+La sala 2 permite examinar cuatro objetos con un botón. El Map asocia cada objeto
+con su número (3, 1, 3, 2) y el Set conserva solo los distintos (3, 1, 2).
+Todavía falta convertir y ordenar los datos con arrays y comprobar el código.
+Para localizarlo con Ctrl+F: `EXAMINAR PISTAS`, `new Map` o `new Set` en `js/salas/sala2.js`.

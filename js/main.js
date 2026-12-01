@@ -1,9 +1,10 @@
 // import trae las funciones y la variable que exportan los archivos de las salas.
 import { iniciarSala1, sala1Superada } from "./salas/sala1.js";
-import { mostrarSala2 } from "./salas/sala2.js";
+import { iniciarSala2, mostrarSala2 } from "./salas/sala2.js";
 
-// INICIAR JUEGO: prepara la primera sala al cargar la página.
+// INICIAR JUEGO: prepara los botones y formularios de las salas.
 iniciarSala1();
+iniciarSala2();
 
 // CAMBIAR DE SALA: solo dejamos avanzar después de acertar.
 document.getElementById("continuar").addEventListener("click", function () {
