@@ -33,9 +33,15 @@
       <button id="examinarPistas" type="button">Examinar pistas</button>
       <p id="pistasSala2" aria-live="polite"></p>
       <p id="numerosSala2" aria-live="polite"></p>
-      <p>En el próximo avance podrás introducir el código para abrir esta puerta.</p>
+      <!-- Los controles se habilitan después de examinar las pistas. -->
+      <form id="formularioSala2">
+        <label for="respuestaSala2">Código de tres cifras:</label>
+        <input id="respuestaSala2" type="text" inputmode="numeric" autocomplete="off" disabled>
+        <button id="comprobarSala2" type="submit" disabled>Abrir puerta</button>
+      </form>
+      <p id="mensajeSala2" role="status" aria-live="polite"></p>
     </section>
-    <p>Versión en desarrollo: todavía faltan el reto de la sala 2 y la sala 3.</p>
+    <p>Versión en desarrollo: todavía falta la sala 3.</p>
     <button id="reiniciar" type="button">Reiniciar</button>
   </main>
 

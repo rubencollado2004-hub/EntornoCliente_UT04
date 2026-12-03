@@ -29,7 +29,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 3. Añadir segunda pantalla y navegación secuencial.
 4. Separar HTML, CSS y JavaScript por salas (hecho).
 5. Incorporar pistas con Map y Set (hecho).
-6. Resolver el código con métodos de Array, spread y desestructuración.
+6. Resolver el código con métodos de Array, spread y desestructuración (hecho).
 7. Crear la clase base Puerta en un módulo.
 8. Crear PuertaConClave con herencia y miembros privados y estáticos.
 9. Integrar la tercera sala.
@@ -38,7 +38,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 12. Revisar entradas inválidas y mensajes; corregir los problemas detectados.
 13. Completar la guía de defensa y la revisión final de requisitos y pruebas.
 
-El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio real. Se requiere al menos uno por semana desde la publicación del enunciado; la fecha de publicación es el 17/11/2026 y la del examen está pendiente de confirmar. No se modifican las fechas reales de los commits.
+El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio real. Se requiere al menos uno por semana desde la publicación del enunciado; la fecha de publicación es el 17/11/2026. El mínimo docente es de 10 cambios. El aviso sitúa el examen el 15 de diciembre a las 9:25 en el aula B.3. Aunque dice miércoles, el 15/12/2026 es martes; se toma el día 15 como límite conservador hasta aclararlo. No se modifican las fechas reales de los commits.
 
 ## Estructura de archivos
 | Archivo | Función |
@@ -47,7 +47,7 @@ El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio 
 | `css/style.css` | Estilos |
 | `js/main.js` | Inicio, navegación y reinicio |
 | `js/salas/sala1.js` | Objeto llave, clonación y comprobación del color |
-| `js/salas/sala2.js` | Pantalla y pistas con Map y Set; comprobación del código pendiente |
+| `js/salas/sala2.js` | Pistas Map/Set y validación del código con arrays |
 | `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
 
 Los archivos están en la raíz de este repositorio, que es la carpeta del proyecto. Se mantiene la rama `main`.
@@ -63,3 +63,18 @@ La sala 2 permite examinar cuatro objetos con un botón. El Map asocia cada obje
 con su número (3, 1, 3, 2) y el Set conserva solo los distintos (3, 1, 2).
 Todavía falta convertir y ordenar los datos con arrays y comprobar el código.
 Para localizarlo con Ctrl+F: `EXAMINAR PISTAS`, `new Map` o `new Set` en `js/salas/sala2.js`.
+
+## Avance del 3 de diciembre de 2026
+La sala 2 ya comprueba el código: primero se examinan las pistas y después se
+escriben los tres números distintos de menor a mayor (solución: `123`).
+Se usan `Array.from`, `filter`, `sort`, `join`, spread y desestructuración.
+El formulario acepta Intro, avisa si la respuesta está vacía o es incorrecta y
+bloquea sus controles al acertar. La tercera sala sigue pendiente.
+Para localizarlo con Ctrl+F: `CREAR CÓDIGO` y `COMPROBAR CÓDIGO`.
+
+## Fechas previstas para los avances restantes
+Objetivo: 13 commits en total, con un máximo absoluto de 14.
+Tras este sexto commit, las etapas 7–13 están previstas para los días
+4, 5, 7, 8, 10, 12 y 14 de diciembre, por la tarde.
+Las dos últimas se reservan para pruebas, correcciones y guía de defensa.
+Objetivo de finalización: 14/12/2026, antes del examen.

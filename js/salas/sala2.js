@@ -9,10 +9,13 @@ const pistas = new Map([
 // SET: guarda los números encontrados sin repetirlos.
 // El 3 aparece en dos objetos, pero solo se añadirá una vez al Set.
 const numerosEncontrados = new Set();
+export let sala2Superada = false;
+let codigoCorrecto = "";
 
 // PREPARAR SALA 2: registra el botón una sola vez al iniciar el juego.
 export function iniciarSala2() {
   document.getElementById("examinarPistas").addEventListener("click", examinarPistas);
+  document.getElementById("formularioSala2").addEventListener("submit", comprobarCodigo);
 }
 
 // EXAMINAR PISTAS: lee el Map y añade sus valores al Set.
@@ -34,6 +37,10 @@ function examinarPistas() {
   document.getElementById("pistasSala2").textContent = textoPistas.trim();
   document.getElementById("numerosSala2").textContent = textoNumeros.trim();
   document.getElementById("examinarPistas").disabled = true;
+  codigoCorrecto = crearCodigo();
+  document.getElementById("respuestaSala2").disabled = false;
+  document.getElementById("comprobarSala2").disabled = false;
+  document.getElementById("respuestaSala2").focus();
 }
 
 // MOSTRAR SALA 2: cambia de pantalla sin volver a registrar los eventos.
@@ -42,4 +49,47 @@ export function mostrarSala2() {
   document.getElementById("sala2").hidden = false;
   // El foco en el título ayuda a quien navega con el teclado.
   document.getElementById("tituloSala2").focus();
+}
+
+// CREAR CÓDIGO: transformamos los valores del Map en una respuesta de texto.
+function crearCodigo() {
+  // Array.from convierte el iterador de valores del Map en un array.
+  const numeros = Array.from(pistas.values());
+  // filter conserva solo la primera aparición de cada número.
+  const sinRepetir = numeros.filter(function (numero, posicion) {
+    return numeros.indexOf(numero) === posicion;
+  });
+  // Spread copia el array: sort modifica la copia, no sinRepetir.
+  const ordenados = [...sinRepetir];
+  ordenados.sort(function (a, b) { return a - b; });
+  // Desestructuración: extrae las tres cifras en variables separadas.
+  const [primero, segundo, tercero] = ordenados;
+  // join une las cifras sin separador: por ejemplo, 1, 2, 3 se convierte en "123".
+  return [primero, segundo, tercero].join("");
+}
+
+// COMPROBAR CÓDIGO: permite reintentar sin recargar la página.
+function comprobarCodigo(evento) {
+  evento.preventDefault();
+  if (sala2Superada) { return; }
+  const respuesta = document.getElementById("respuestaSala2");
+  const mensaje = document.getElementById("mensajeSala2");
+  try {
+    if (codigoCorrecto === "") {
+      throw new Error("Examina las pistas antes de escribir el código.");
+    }
+    const codigo = respuesta.value.trim();
+    if (codigo === "") {
+      throw new Error("Escribe el código antes de abrir la puerta.");
+    }
+    if (codigo !== codigoCorrecto) {
+      throw new Error("Código incorrecto. Ordena los números sin repetir de menor a mayor.");
+    }
+    sala2Superada = true;
+    respuesta.disabled = true;
+    document.getElementById("comprobarSala2").disabled = true;
+    mensaje.textContent = "¡Puerta abierta! Segunda sala superada. La sala 3 estará disponible en un próximo avance.";
+  } catch (error) {
+    mensaje.textContent = error.message;
+  }
 }
