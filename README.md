@@ -30,7 +30,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 4. Separar HTML, CSS y JavaScript por salas (hecho).
 5. Incorporar pistas con Map y Set (hecho).
 6. Resolver el código con métodos de Array, spread y desestructuración (hecho).
-7. Crear la clase base Puerta en un módulo.
+7. Crear la clase base Puerta en un módulo (hecho).
 8. Crear PuertaConClave con herencia y miembros privados y estáticos.
 9. Integrar la tercera sala.
 10. Añadir pantalla de victoria y reinicio completo.
@@ -49,6 +49,7 @@ El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio 
 | `js/salas/sala1.js` | Objeto llave, clonación y comprobación del color |
 | `js/salas/sala2.js` | Pistas Map/Set y validación del código con arrays |
 | `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
+| `js/clases/Puerta.js` | Clase base: nombre, estado y apertura de una puerta |
 
 Los archivos están en la raíz de este repositorio, que es la carpeta del proyecto. Se mantiene la rama `main`.
 
@@ -74,7 +75,18 @@ Para localizarlo con Ctrl+F: `CREAR CÓDIGO` y `COMPROBAR CÓDIGO`.
 
 ## Fechas previstas para los avances restantes
 Objetivo: 13 commits en total, con un máximo absoluto de 14.
-Tras este sexto commit, las etapas 7–13 están previstas para los días
-4, 5, 7, 8, 10, 12 y 14 de diciembre, por la tarde.
+Tras el séptimo commit, las etapas 8–13 están previstas para los días
+5, 7, 8, 10, 12 y 14 de diciembre, por la tarde.
 Las dos últimas se reservan para pruebas, correcciones y guía de defensa.
 Objetivo de finalización: 14/12/2026, antes del examen.
+
+## Avance del 4 de diciembre de 2026
+Creada la clase base `Puerta` en `js/clases/Puerta.js`, exportada como módulo.
+Cada objeto tiene su propio `nombre` y estado `abierta`, que comienza en `false`.
+`abrir()` cambia ese estado y `obtenerEstado()` devuelve un mensaje legible.
+La clase no depende del HTML: la clase hija añadirá la comprobación de la clave
+antes de conectarla con la sala 3. Esa pantalla todavía no está implementada.
+
+Para localizarlo con Ctrl+F: `CLASE PUERTA`, `CREAR PUERTA`, `ABRIR PUERTA`
+y `CONSULTAR ESTADO`. Comprobado con Node: estado inicial cerrado, apertura,
+apertura repetida y estados independientes entre dos puertas.
