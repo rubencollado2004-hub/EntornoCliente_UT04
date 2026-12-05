@@ -31,7 +31,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 5. Incorporar pistas con Map y Set (hecho).
 6. Resolver el código con métodos de Array, spread y desestructuración (hecho).
 7. Crear la clase base Puerta en un módulo (hecho).
-8. Crear PuertaConClave con herencia y miembros privados y estáticos.
+8. Crear PuertaConClave con herencia y miembros privados y estáticos (hecho).
 9. Integrar la tercera sala.
 10. Añadir pantalla de victoria y reinicio completo.
 11. Controlar el acceso a las salas todavía bloqueadas.
@@ -50,6 +50,7 @@ El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio 
 | `js/salas/sala2.js` | Pistas Map/Set y validación del código con arrays |
 | `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
 | `js/clases/Puerta.js` | Clase base: nombre, estado y apertura de una puerta |
+| `js/clases/PuertaConClave.js` | Clase hija con clave privada y validación estática |
 
 Los archivos están en la raíz de este repositorio, que es la carpeta del proyecto. Se mantiene la rama `main`.
 
@@ -75,8 +76,8 @@ Para localizarlo con Ctrl+F: `CREAR CÓDIGO` y `COMPROBAR CÓDIGO`.
 
 ## Fechas previstas para los avances restantes
 Objetivo: 13 commits en total, con un máximo absoluto de 14.
-Tras el séptimo commit, las etapas 8–13 están previstas para los días
-5, 7, 8, 10, 12 y 14 de diciembre, por la tarde.
+Tras el octavo commit, las etapas 9–13 están previstas para los días
+7, 8, 10, 12 y 14 de diciembre, por la tarde.
 Las dos últimas se reservan para pruebas, correcciones y guía de defensa.
 Objetivo de finalización: 14/12/2026, antes del examen.
 
@@ -90,3 +91,16 @@ antes de conectarla con la sala 3. Esa pantalla todavía no está implementada.
 Para localizarlo con Ctrl+F: `CLASE PUERTA`, `CREAR PUERTA`, `ABRIR PUERTA`
 y `CONSULTAR ESTADO`. Comprobado con Node: estado inicial cerrado, apertura,
 apertura repetida y estados independientes entre dos puertas.
+
+## Avance del 5 de diciembre de 2026
+`PuertaConClave` importa y hereda de `Puerta` mediante `extends`.
+`super(nombre)` prepara los datos heredados y `#clave` guarda la clave privada.
+El método estático `PuertaConClave.esClaveValida()` comprueba que sea un texto
+no vacío. Se usa tanto al construir la puerta como al comprobar la respuesta.
+`abrir(respuesta)` acepta mayúsculas y espacios en los extremos; si hay un error,
+lanza una excepción y la puerta sigue cerrada. Si acierta, llama a `super.abrir()`.
+
+La clase está probada con Node: claves vacías, tipos incorrectos, respuesta
+incorrecta, acierto, apertura repetida e independencia entre instancias.
+Para Ctrl+F: `HERENCIA`, `CLAVE PRIVADA`, `MÉTODO ESTÁTICO` y `ABRIR CON CLAVE`.
+La conexión con la pantalla de la sala 3 queda para la siguiente etapa.
