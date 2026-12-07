@@ -32,7 +32,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 6. Resolver el código con métodos de Array, spread y desestructuración (hecho).
 7. Crear la clase base Puerta en un módulo (hecho).
 8. Crear PuertaConClave con herencia y miembros privados y estáticos (hecho).
-9. Integrar la tercera sala.
+9. Integrar la tercera sala (hecho).
 10. Añadir pantalla de victoria y reinicio completo.
 11. Controlar el acceso a las salas todavía bloqueadas.
 12. Revisar entradas inválidas y mensajes; corregir los problemas detectados.
@@ -48,7 +48,7 @@ El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio 
 | `js/main.js` | Inicio, navegación y reinicio |
 | `js/salas/sala1.js` | Objeto llave, clonación y comprobación del color |
 | `js/salas/sala2.js` | Pistas Map/Set y validación del código con arrays |
-| `js/salas/sala3.js` | Archivo reservado; tercera sala pendiente |
+| `js/salas/sala3.js` | Puerta final con clases importadas y comprobación de la clave |
 | `js/clases/Puerta.js` | Clase base: nombre, estado y apertura de una puerta |
 | `js/clases/PuertaConClave.js` | Clase hija con clave privada y validación estática |
 
@@ -76,8 +76,8 @@ Para localizarlo con Ctrl+F: `CREAR CÓDIGO` y `COMPROBAR CÓDIGO`.
 
 ## Fechas previstas para los avances restantes
 Objetivo: 13 commits en total, con un máximo absoluto de 14.
-Tras el octavo commit, las etapas 9–13 están previstas para los días
-7, 8, 10, 12 y 14 de diciembre, por la tarde.
+Tras el noveno commit, las etapas 10–13 están previstas para los días
+8, 10, 12 y 14 de diciembre, por la tarde.
 Las dos últimas se reservan para pruebas, correcciones y guía de defensa.
 Objetivo de finalización: 14/12/2026, antes del examen.
 
@@ -104,3 +104,12 @@ La clase está probada con Node: claves vacías, tipos incorrectos, respuesta
 incorrecta, acierto, apertura repetida e independencia entre instancias.
 Para Ctrl+F: `HERENCIA`, `CLAVE PRIVADA`, `MÉTODO ESTÁTICO` y `ABRIR CON CLAVE`.
 La conexión con la pantalla de la sala 3 queda para la siguiente etapa.
+
+## Avance del 7 de diciembre de 2026
+La sala 3 ya es jugable después de resolver las dos primeras. Su formulario usa
+`PuertaConClave`, que importa y hereda de `Puerta`. La pista indica la palabra
+`salida`; se admiten mayúsculas y espacios en los extremos.
+Los errores se muestran con `try/catch` sin abrir la puerta. Al acertar se
+actualiza su estado y se bloquean los controles. La pantalla de victoria
+se añadirá en la siguiente etapa.
+Para Ctrl+F: `IR A SALA 3`, `CREAR PUERTA FINAL` y `COMPROBAR PUERTA`.

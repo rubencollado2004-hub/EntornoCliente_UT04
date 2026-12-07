@@ -88,7 +88,9 @@ function comprobarCodigo(evento) {
     sala2Superada = true;
     respuesta.disabled = true;
     document.getElementById("comprobarSala2").disabled = true;
-    mensaje.textContent = "¡Puerta abierta! Segunda sala superada. La sala 3 estará disponible en un próximo avance.";
+    document.getElementById("continuarSala2").disabled = false;
+    document.getElementById("continuarSala2").focus();
+    mensaje.textContent = "¡Puerta abierta! Segunda sala superada. Puedes pasar a la sala 3.";
   } catch (error) {
     mensaje.textContent = error.message;
   }

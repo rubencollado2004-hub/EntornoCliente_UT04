@@ -40,8 +40,20 @@
         <button id="comprobarSala2" type="submit" disabled>Abrir puerta</button>
       </form>
       <p id="mensajeSala2" role="status" aria-live="polite"></p>
+      <button id="continuarSala2" type="button" disabled>Ir a la sala 3</button>
     </section>
-    <p>Versión en desarrollo: todavía falta la sala 3.</p>
+    <section id="sala3" hidden>
+      <h2 id="tituloSala3" tabindex="-1">Sala 3: la puerta final</h2>
+      <p>La pista del cartel dice: escribe la palabra SALIDA para abrir la puerta.</p>
+      <p id="estadoPuerta"></p>
+      <form id="formularioSala3">
+        <label for="respuestaSala3">Clave de la puerta:</label>
+        <input id="respuestaSala3" type="text" autocomplete="off">
+        <button id="comprobarSala3" type="submit">Abrir puerta final</button>
+      </form>
+      <p id="mensajeSala3" role="status" aria-live="polite"></p>
+    </section>
+    <p>Versión en desarrollo: falta la pantalla de victoria y la revisión final.</p>
     <button id="reiniciar" type="button">Reiniciar</button>
   </main>
 
