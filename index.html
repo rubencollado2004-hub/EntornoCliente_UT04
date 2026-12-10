@@ -52,8 +52,14 @@
         <button id="comprobarSala3" type="submit">Abrir puerta final</button>
       </form>
       <p id="mensajeSala3" role="status" aria-live="polite"></p>
+      <button id="terminar" type="button" disabled>Salir del juego</button>
     </section>
-    <p>Versión en desarrollo: falta la pantalla de victoria y la revisión final.</p>
+    <section id="victoria" hidden>
+      <h2 id="tituloVictoria" tabindex="-1">¡Has escapado!</h2>
+      <p>Has resuelto las tres salas y abierto la puerta final.</p>
+      <p>Pulsa «Jugar otra vez» para empezar desde la primera sala.</p>
+    </section>
+    <p>Versión en desarrollo: pendiente de revisión final.</p>
     <button id="reiniciar" type="button">Reiniciar</button>
   </main>
 

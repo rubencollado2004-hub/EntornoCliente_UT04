@@ -33,10 +33,10 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 7. Crear la clase base Puerta en un módulo (hecho).
 8. Crear PuertaConClave con herencia y miembros privados y estáticos (hecho).
 9. Integrar la tercera sala (hecho).
-10. Añadir pantalla de victoria y reinicio completo.
-11. Controlar el acceso a las salas todavía bloqueadas.
-12. Revisar entradas inválidas y mensajes; corregir los problemas detectados.
-13. Completar la guía de defensa y la revisión final de requisitos y pruebas.
+10. Añadir pantalla de victoria y reinicio completo (hecho).
+11. Controlar el acceso a las salas bloqueadas y revisar entradas inválidas y mensajes.
+12. Completar la guía de defensa y la revisión final de requisitos y pruebas.
+13. Reserva para correcciones reales si fueran necesarias; no crear commits vacíos.
 
 El orden puede ajustarse según las pruebas. Cada commit debe aportar un cambio real. Se requiere al menos uno por semana desde la publicación del enunciado; la fecha de publicación es el 17/11/2026. El mínimo docente es de 10 cambios. El aviso sitúa el examen el 15 de diciembre a las 9:25 en el aula B.3. Aunque dice miércoles, el 15/12/2026 es martes; se toma el día 15 como límite conservador hasta aclararlo. No se modifican las fechas reales de los commits.
 
@@ -76,9 +76,10 @@ Para localizarlo con Ctrl+F: `CREAR CÓDIGO` y `COMPROBAR CÓDIGO`.
 
 ## Fechas previstas para los avances restantes
 Objetivo: 13 commits en total, con un máximo absoluto de 14.
-Tras el noveno commit, las etapas 10–13 están previstas para los días
-8, 10, 12 y 14 de diciembre, por la tarde.
-Las dos últimas se reservan para pruebas, correcciones y guía de defensa.
+Tras el décimo commit, los avances restantes están previstos para el 12 y el 14
+de diciembre. Se agrupan control de acceso y revisión de entradas en el avance 11.
+La guía y revisión final forman el avance 12. Así se termina dentro del intervalo
+solicitado de 12–14 commits; el 13 queda reservado para correcciones reales.
 Objetivo de finalización: 14/12/2026, antes del examen.
 
 ## Avance del 4 de diciembre de 2026
@@ -113,3 +114,10 @@ Los errores se muestran con `try/catch` sin abrir la puerta. Al acertar se
 actualiza su estado y se bloquean los controles. La pantalla de victoria
 se añadirá en la siguiente etapa.
 Para Ctrl+F: `IR A SALA 3`, `CREAR PUERTA FINAL` y `COMPROBAR PUERTA`.
+
+## Avance del 10 de diciembre de 2026
+Añadida la pantalla de victoria. «Salir del juego» se habilita al abrir la puerta
+final y comprueba que las tres salas estén superadas antes de mostrarla.
+El botón de reinicio pasa a llamarse «Jugar otra vez» al ganar. Recarga la página
+para crear de nuevo los objetos y variables; los formularios se limpian al inicio.
+Para Ctrl+F: `MOSTRAR VICTORIA`, `REINICIAR JUEGO` y `LIMPIAR RESPUESTAS`.

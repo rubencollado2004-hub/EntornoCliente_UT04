@@ -21,6 +21,8 @@ function comprobarPuerta(evento) {
     // abrir usa la validación estática y la clave privada de PuertaConClave.
     puerta.abrir(respuesta.value);
     sala3Superada = true;
+    document.getElementById("terminar").disabled = false;
+    document.getElementById("terminar").focus();
     respuesta.disabled = true;
     document.getElementById("comprobarSala3").disabled = true;
     // obtenerEstado es un método heredado de Puerta.

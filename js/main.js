@@ -2,7 +2,12 @@
 import { iniciarSala1, sala1Superada } from "./salas/sala1.js";
 import { iniciarSala2, mostrarSala2, sala2Superada } from "./salas/sala2.js";
 
-import { iniciarSala3, mostrarSala3 } from "./salas/sala3.js";
+import { iniciarSala3, mostrarSala3, sala3Superada } from "./salas/sala3.js";
+
+// LIMPIAR RESPUESTAS: evita conservar texto restaurado por el navegador al recargar.
+document.getElementById("formulario").reset();
+document.getElementById("formularioSala2").reset();
+document.getElementById("formularioSala3").reset();
 
 // INICIAR JUEGO: prepara los botones y formularios de las salas.
 iniciarSala1();
@@ -22,6 +27,17 @@ document.getElementById("continuar").addEventListener("click", function () {
 document.getElementById("continuarSala2").addEventListener("click", function () {
   if (!sala1Superada || !sala2Superada) { return; }
   mostrarSala3();
+});
+
+// MOSTRAR VICTORIA: solo terminamos cuando están resueltas las tres salas.
+document.getElementById("terminar").addEventListener("click", function () {
+  if (!sala1Superada || !sala2Superada || !sala3Superada) { return; }
+  document.getElementById("sala1").hidden = true;
+  document.getElementById("sala2").hidden = true;
+  document.getElementById("sala3").hidden = true;
+  document.getElementById("victoria").hidden = false;
+  document.getElementById("reiniciar").textContent = "Jugar otra vez";
+  document.getElementById("tituloVictoria").focus();
 });
 
 // REINICIAR JUEGO: recargar restaura controles y variables desde cero.
