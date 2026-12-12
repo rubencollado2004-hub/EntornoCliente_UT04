@@ -35,6 +35,8 @@ export function iniciarSala1() {
   formulario.addEventListener("submit", function (evento) {
     // Evita que el formulario recargue la página al enviarse.
     evento.preventDefault();
+    // IGNORAR ENVÍOS: una sala oculta o resuelta no vuelve a procesar respuestas.
+    if (sala1Superada || document.getElementById("sala1").hidden) { return; }
 
     try {
       // trim elimina espacios en los extremos; toLowerCase pasa a minúsculas.

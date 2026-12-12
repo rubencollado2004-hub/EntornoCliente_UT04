@@ -34,7 +34,7 @@ Tres salas consecutivas con pistas visibles y respuestas sencillas, sin temporiz
 8. Crear PuertaConClave con herencia y miembros privados y estáticos (hecho).
 9. Integrar la tercera sala (hecho).
 10. Añadir pantalla de victoria y reinicio completo (hecho).
-11. Controlar el acceso a las salas bloqueadas y revisar entradas inválidas y mensajes.
+11. Controlar el acceso a las salas bloqueadas y revisar entradas inválidas y mensajes (hecho).
 12. Completar la guía de defensa y la revisión final de requisitos y pruebas.
 13. Reserva para correcciones reales si fueran necesarias; no crear commits vacíos.
 
@@ -121,3 +121,13 @@ final y comprueba que las tres salas estén superadas antes de mostrarla.
 El botón de reinicio pasa a llamarse «Jugar otra vez» al ganar. Recarga la página
 para crear de nuevo los objetos y variables; los formularios se limpian al inicio.
 Para Ctrl+F: `MOSTRAR VICTORIA`, `REINICIAR JUEGO` y `LIMPIAR RESPUESTAS`.
+
+## Avance del 12 de diciembre de 2026
+Las salas comprueban el progreso antes de mostrar su pantalla o procesar respuestas.
+Los eventos de pantallas ocultas y las respuestas repetidas después de acertar se
+ignoran. Examinar otra vez las pistas ya no puede reactivar un formulario resuelto.
+El código de la sala 2 distingue un formato inválido de una combinación incorrecta.
+Al iniciar se restauran explícitamente los controles habilitados y bloqueados.
+Para Ctrl+F: `BLOQUEAR ACCESO`, `BLOQUEAR RESPUESTAS`, `VALIDAR FORMATO`
+y `RESTAURAR CONTROLES`. Son controles del juego local, no seguridad de servidor.
+Quedan la guía de defensa y la revisión final previstas para el 14 de diciembre.

@@ -1,3 +1,5 @@
+import { sala2Superada } from "./sala2.js";
+
 // IMPORTAR CLASE: la clase hija importa a su vez la clase base Puerta.
 import { PuertaConClave } from "../clases/PuertaConClave.js";
 
@@ -14,7 +16,8 @@ export function iniciarSala3() {
 // COMPROBAR PUERTA: la clase valida la respuesta y aquí mostramos el resultado.
 function comprobarPuerta(evento) {
   evento.preventDefault();
-  if (sala3Superada) { return; }
+  // BLOQUEAR RESPUESTAS: solo se comprueba la puerta cuando esta sala está activa.
+  if (!sala2Superada || sala3Superada || document.getElementById("sala3").hidden) { return; }
   const respuesta = document.getElementById("respuestaSala3");
   const mensaje = document.getElementById("mensajeSala3");
   try {
@@ -35,6 +38,7 @@ function comprobarPuerta(evento) {
 
 // MOSTRAR SALA 3: oculta la segunda sala y lleva el foco al nuevo título.
 export function mostrarSala3() {
+  if (!sala2Superada || sala3Superada) { return; }
   document.getElementById("sala2").hidden = true;
   document.getElementById("sala3").hidden = false;
   document.getElementById("tituloSala3").focus();

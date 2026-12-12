@@ -1,3 +1,5 @@
+import { sala1Superada } from "./sala1.js";
+
 // MAP: relaciona cada objeto de la sala (clave) con su número (valor).
 const pistas = new Map([
   ["Cuadro", 3],
@@ -20,6 +22,8 @@ export function iniciarSala2() {
 
 // EXAMINAR PISTAS: lee el Map y añade sus valores al Set.
 function examinarPistas() {
+  // BLOQUEAR PISTAS: solo se examinan una vez y dentro de esta sala.
+  if (!sala1Superada || sala2Superada || codigoCorrecto !== "" || document.getElementById("sala2").hidden) { return; }
   let textoPistas = "";
   // En un Map, forEach recibe primero el valor y después la clave.
   pistas.forEach(function (numero, objeto) {
@@ -45,6 +49,8 @@ function examinarPistas() {
 
 // MOSTRAR SALA 2: cambia de pantalla sin volver a registrar los eventos.
 export function mostrarSala2() {
+  // BLOQUEAR ACCESO: no se salta la primera sala ni se retrocede tras resolver esta.
+  if (!sala1Superada || sala2Superada) { return; }
   document.getElementById("sala1").hidden = true;
   document.getElementById("sala2").hidden = false;
   // El foco en el título ayuda a quien navega con el teclado.
@@ -71,7 +77,7 @@ function crearCodigo() {
 // COMPROBAR CÓDIGO: permite reintentar sin recargar la página.
 function comprobarCodigo(evento) {
   evento.preventDefault();
-  if (sala2Superada) { return; }
+  if (!sala1Superada || sala2Superada || document.getElementById("sala2").hidden) { return; }
   const respuesta = document.getElementById("respuestaSala2");
   const mensaje = document.getElementById("mensajeSala2");
   try {
@@ -81,6 +87,10 @@ function comprobarCodigo(evento) {
     const codigo = respuesta.value.trim();
     if (codigo === "") {
       throw new Error("Escribe el código antes de abrir la puerta.");
+    }
+    // VALIDAR FORMATO: exactamente tres cifras, sin espacios interiores.
+    if (!/^[0-9]{3}$/.test(codigo)) {
+      throw new Error("El código debe tener exactamente tres cifras, sin espacios interiores.");
     }
     if (codigo !== codigoCorrecto) {
       throw new Error("Código incorrecto. Ordena los números sin repetir de menor a mayor.");
